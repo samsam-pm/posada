@@ -62,7 +62,7 @@ async function openInvitation() {
     }).finished;
 
     // Redirección
-    window.location.href = '../posada/web/invitacion.html';
+    window.location.href = './web/invitacion.html';
 
 }
 
