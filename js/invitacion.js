@@ -185,20 +185,27 @@ function updateMusicButton() {
 
 async function autoplayMusic() {
 
-    try {
+    const audio = document.getElementById("christmas-audio");
 
+    try {
         await audio.play();
+
+        console.log("Música reproduciéndose");
 
     } catch (error) {
 
-        console.log(
-            'El navegador requiere interacción para reproducir música.'
-        );
+        console.log("Reproducción automática bloqueada");
 
+        // Reproducir al primer toque en la pantalla
+        document.addEventListener("click", function (event) {
+
+            // El botón de música conserva su función original
+            if (event.target.closest("#musicBtn")) return;
+
+            audio.play().catch(console.warn);
+
+        }, { once: true });
     }
-
-    updateMusicButton();
-
 }
 
 
@@ -540,7 +547,9 @@ if (!reducedMotion.matches) {
 
         window.addEventListener('pagehide', stopSnow);
 
-        window.addEventListener('pageshow', startSnow);
+        window.addEventListener("pageshow", () => {
+            autoplayMusic();
+        });
 
 
         /* Inicialización */
@@ -552,4 +561,5 @@ if (!reducedMotion.matches) {
     }
 
 }
+
 
