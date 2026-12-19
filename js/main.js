@@ -16,7 +16,7 @@ async function openInvitation() {
 
     // Respetar las preferencias de accesibilidad
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        window.location.href = '../posada/web/invitacion.html';
+        window.location.href = './web/invitacion.html';
         return;
     }
 
