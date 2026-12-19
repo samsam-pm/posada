@@ -1,0 +1,794 @@
+/* ========================================
+   VARIABLES
+======================================== */
+
+:root {
+    --crema: #fcf8f0;
+    --vino: #7a0c19;
+    --vino-oscuro: #560710;
+    --dorado: #b68b31;
+    --dorado-claro: #f2d675;
+    --verde: #2d5a3c;
+
+    --fondo: url('../assets/images/invitacion-fondo.jpg');
+}
+
+
+/* ========================================
+   ESTILOS GENERALES
+======================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    font-family: 'Poppins', sans-serif;
+
+    background-color: var(--crema);
+    color: var(--vino);
+
+    overflow-x: hidden;
+    isolation: isolate;
+}
+
+
+/* ========================================
+   FONDO DE PANTALLA COMPLETO
+======================================== */
+
+body::before {
+    content: '';
+
+    position: fixed;
+    inset: 0;
+
+    background-image: var(--fondo);
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+
+    z-index: -1;
+}
+
+.app-frame {
+    position: relative;
+
+    width: 100%;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+
+/* ========================================
+   CONTENEDOR PRINCIPAL
+======================================== */
+
+.invitation-content {
+    width: min(100%, 520px);
+
+    margin: 0 auto;
+
+    /* Mayor aprovechamiento del ancho */
+    padding: 0 12px 48px;
+
+    text-align: center;
+
+    animation: pageEnter 700ms ease-out both;
+}
+
+.font-festive {
+    font-family: 'Great Vibes', cursive;
+    font-weight: 400;
+}
+
+
+/* ========================================
+   NAVEGACIÓN SUPERIOR
+======================================== */
+
+.invitation-nav {
+    position: relative;
+
+    z-index: 10;
+
+    width: min(100%, 520px);
+    min-height: 85px;
+
+    margin: 0 auto;
+
+    padding: 12px 90px 12px 18px;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    min-height: 44px;
+
+    padding: 10px 15px;
+
+    border-radius: 30px;
+
+    background-color: rgba(252, 248, 240, 0.91);
+
+    color: var(--verde);
+
+    font-size: 0.95rem;
+    font-weight: 500;
+
+    text-decoration: none;
+
+    transition: opacity 250ms ease;
+}
+
+.back-link:hover {
+    color: var(--verde);
+    opacity: 0.8;
+}
+
+.back-link span {
+    font-size: 1.7rem;
+    line-height: 1;
+}
+
+
+/* ========================================
+   REPRODUCTOR MUSICAL
+======================================== */
+
+.music-btn {
+    position: fixed;
+
+    top: max(16px, env(safe-area-inset-top));
+
+    right: 30px;
+
+    display: grid;
+    place-items: center;
+
+    width: 50px;
+    height: 50px;
+
+    border: 2px solid var(--dorado);
+    border-radius: 50%;
+
+    background: linear-gradient(145deg,
+            rgba(122, 29, 44, 0.76),
+            rgba(94, 8, 18, 0.76));
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+
+    color: var(--dorado-claro);
+
+    font-size: 40px;
+    line-height: 1;
+
+    box-shadow: 0 4px 15px rgba(84, 7, 16, 0.20);
+
+    cursor: pointer;
+
+    z-index: 100;
+
+    transition:
+        transform 250ms ease,
+        background 250ms ease;
+}
+
+.music-btn:active {
+    transform: scale(0.92);
+}
+
+.music-btn[aria-pressed="true"] {
+    animation: goldenPulse 1.8s ease-out infinite;
+}
+
+@keyframes goldenPulse {
+
+    0% {
+        box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.65);
+    }
+
+    70% {
+        box-shadow: 0 0 0 15px rgba(212, 175, 55, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(212, 175, 55, 0);
+    }
+
+}
+
+.music-status {
+    width: min(90%, 480px);
+
+    margin: 0 auto;
+
+    text-align: right;
+
+    font-size: 0.75rem;
+
+    color: var(--vino);
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--verde);
+    outline-offset: 4px;
+}
+
+
+/* ========================================
+   ESFERAS SUPERIORES
+======================================== */
+
+.top-garland {
+    margin: 0 -12px 15px;
+}
+
+.garland-art {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    max-height: none;
+}
+
+/* Esfera roja */
+.ornament-sway-1 {
+    transform-box: view-box;
+    transform-origin: 65px 0;
+
+    scale: 1.10;
+
+    animation: sway 3.6s ease-in-out infinite;
+}
+
+/* Esfera dorada */
+.ornament-sway-2 {
+    transform-box: view-box;
+    transform-origin: 175px 0;
+
+    scale: 1.10;
+
+    animation: sway 4.2s ease-in-out infinite reverse;
+}
+
+/* Esfera verde */
+.ornament-sway-3 {
+    transform-box: view-box;
+    transform-origin: 285px 0;
+
+    scale: 1.10;
+
+    animation: sway 3.8s ease-in-out infinite;
+}
+
+@keyframes sway {
+
+    0%,
+    100% {
+        transform: rotate(-4deg);
+    }
+
+    50% {
+        transform: rotate(4deg);
+    }
+
+}
+
+
+/* ========================================
+   INTRODUCCIÓN
+======================================== */
+
+.intro {
+    padding: 30px 12px;
+
+    background-color: rgba(252, 248, 240, 0.85);
+
+    border-radius: 18px;
+}
+
+.eyebrow {
+    color: var(--verde);
+
+    font-size: 0.72rem;
+    font-weight: 600;
+
+    letter-spacing: 0.16em;
+
+    text-transform: uppercase;
+
+    margin: 0 0 8px;
+}
+
+.intro h1 {
+    font-size: clamp(3.5rem, 14vw, 5.5rem);
+
+    line-height: 1.15;
+
+    margin: 0;
+
+    color: var(--vino);
+}
+
+.festive-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    color: var(--dorado);
+
+    margin: 25px 0;
+}
+
+.festive-divider span {
+    width: 56px;
+    height: 1px;
+
+    background-color: var(--dorado);
+}
+
+.intro-copy {
+    max-width: 95%;
+
+    margin: 0 auto;
+
+    font-size: clamp(0.95rem, 4vw, 1.2rem);
+
+    line-height: 1.7;
+
+    color: #4a2b2e;
+}
+
+
+/* ========================================
+   ÁRBOL NAVIDEÑO
+======================================== */
+
+.tree {
+    display: flex;
+    justify-content: center;
+
+    margin: 30px 0;
+}
+
+.tree-art {
+    width: 65%;
+
+    max-width: 280px;
+
+    height: auto;
+
+    filter: drop-shadow(0 6px 8px #0002);
+}
+
+.light-twinkle-1 {
+    animation: twinkle 1.6s ease-in-out infinite;
+}
+
+.light-twinkle-2 {
+    animation: twinkle 2.1s ease-in-out infinite;
+    animation-delay: 0.5s;
+}
+
+.light-twinkle-3 {
+    animation: twinkle 1.8s ease-in-out infinite;
+    animation-delay: 1s;
+}
+
+@keyframes twinkle {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.35;
+    }
+
+}
+
+
+/* ========================================
+   CUENTA REGRESIVA
+======================================== */
+
+.countdown {
+    padding: 24px 12px;
+
+    background-color: rgba(252, 248, 240, 0.91);
+
+    border: 1px solid rgba(182, 139, 49, 0.5);
+    border-radius: 18px;
+
+    box-shadow: 0 4px 18px rgba(65, 32, 14, 0.07);
+}
+
+.countdown .eyebrow {
+    font-size: 0.9rem;
+
+    letter-spacing: 0.18em;
+
+    margin-bottom: 18px;
+}
+
+.countdown-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 7px;
+
+    margin: 0;
+}
+
+.countdown-grid>div {
+    width: auto;
+
+    padding: 0;
+}
+
+.countdown-cell {
+    padding: 18px 4px;
+
+    background-color: var(--crema);
+
+    border: 1px solid var(--dorado);
+    border-radius: 10px;
+}
+
+.countdown-cell span {
+    display: block;
+
+    color: var(--vino);
+
+    font-size: clamp(1.8rem, 8vw, 2.8rem);
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
+
+    line-height: 1.1;
+}
+
+.countdown-cell small {
+    display: block;
+
+    color: var(--verde);
+
+    font-size: 0.75rem;
+    font-weight: 500;
+
+    text-transform: uppercase;
+
+    margin-top: 10px;
+}
+
+
+/* ========================================
+   DATOS DEL EVENTO
+======================================== */
+
+.event-details {
+    display: grid;
+
+    gap: 18px;
+
+    margin-top: 25px;
+
+    text-align: left;
+}
+
+.detail-card {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 15px;
+
+    padding: 22px 18px;
+
+    background-color: #fffdfa;
+
+    border-radius: 16px;
+
+    border-left: 4px solid var(--vino);
+
+    box-shadow: 0 4px 15px rgba(65, 32, 14, 0.07);
+}
+
+.address-card {
+    border-left-color: var(--verde);
+}
+
+.detail-icon {
+    display: grid;
+    place-items: center;
+
+    width: 44px;
+    height: 44px;
+
+    flex: 0 0 44px;
+
+    font-size: 1.3rem;
+
+    background-color: var(--crema);
+
+    border: 1px solid rgba(182, 139, 49, 0.5);
+    border-radius: 50%;
+}
+
+.detail-card h2 {
+    font-size: 0.85rem;
+    font-weight: 700;
+
+    letter-spacing: 0.08em;
+
+    text-transform: uppercase;
+
+    color: var(--verde);
+
+    margin: 0 0 8px;
+}
+
+.detail-card p {
+    font-size: clamp(1rem, 4vw, 1.15rem);
+    font-weight: 600;
+
+    line-height: 1.4;
+
+    color: var(--vino);
+
+    margin: 0 0 5px;
+}
+
+.detail-card small {
+    display: block;
+
+    color: #5a3b3e;
+
+    font-size: 0.9rem;
+}
+
+
+/* ========================================
+   BOTÓN DE UBICACIÓN
+======================================== */
+
+.location-link {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    min-height: 44px;
+
+    margin-top: 14px;
+
+    padding: 10px 22px;
+
+    background-color: var(--crema);
+
+    border: 1px solid var(--dorado);
+    border-radius: 30px;
+
+    color: var(--vino);
+
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+.location-link[hidden] {
+    display: none;
+}
+
+
+/* ========================================
+   PIÑATA NAVIDEÑA
+======================================== */
+
+.pinata {
+    margin-top: 32px;
+
+    margin-bottom: 15px;
+}
+
+.pinata-art {
+    width: 85%;
+
+    max-width: 320px;
+
+    height: auto;
+
+    filter: drop-shadow(0 5px 5px #0002);
+}
+
+.pinata-swing {
+    transform-origin: 150px 0;
+
+    animation: pinataSwing 4s ease-in-out infinite;
+}
+
+@keyframes pinataSwing {
+
+    0%,
+    100% {
+        transform: rotate(-5deg);
+    }
+
+    50% {
+        transform: rotate(5deg);
+    }
+
+}
+
+.pinata p {
+    padding: 12px;
+
+    margin: 5px 0 0;
+
+    border-radius: 12px;
+
+    background-color: rgba(252, 248, 240, 0.91);
+
+    font-size: 1rem;
+    font-weight: 500;
+
+    line-height: 1.6;
+
+    color: var(--verde);
+}
+
+
+/* ========================================
+   DESPEDIDA
+======================================== */
+
+.holiday-footer {
+    margin-top: 30px;
+
+    padding: 30px 8px;
+
+    background-color: rgba(252, 248, 240, 0.91);
+
+    border-top: 1px solid rgba(182, 139, 49, 0.5);
+
+    border-radius: 0 0 14px 14px;
+}
+
+.holiday-title {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 7px;
+}
+
+.holiday-title p {
+    font-size: clamp(2.8rem, 12vw, 4.5rem);
+
+    line-height: 1.2;
+
+    margin: 0;
+
+    color: var(--vino);
+}
+
+.holiday-title span {
+    color: var(--dorado);
+}
+
+.gifts-art {
+    width: 65%;
+
+    max-width: 220px;
+
+    height: auto;
+
+    margin-top: 15px;
+}
+
+
+/* ========================================
+   EFECTO DE NIEVE
+======================================== */
+
+#snowCanvas {
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 5;
+
+    pointer-events: none;
+}
+
+
+/* ========================================
+   ANIMACIONES DE ENTRADA
+======================================== */
+
+@keyframes pageEnter {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+
+}
+
+.reveal {
+    transition:
+        opacity 650ms ease,
+        transform 650ms ease;
+}
+
+.reveal.pending {
+    opacity: 0;
+
+    transform: translateY(18px);
+}
+
+.reveal.visible {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+
+/* ========================================
+   ACCESIBILIDAD
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .reveal.pending {
+        opacity: 1;
+
+        transform: none;
+    }
+
+    #snowCanvas {
+        display: none;
+    }
+
+}

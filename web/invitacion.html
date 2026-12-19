@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Invitación a la Posada</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS personalizado -->
+    <link rel="stylesheet" href="../css/invitacion.css">
+
+</head>
+
+<body>
+
+    <!-- Efecto de nieve -->
+    <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+    <div class="app-frame">
+
+        <!-- Controles superiores -->
+        <nav class="invitation-nav d-flex align-items-center justify-content-between">
+
+            <a href="../index.html" class="back-link">
+
+                <span aria-hidden="true">‹</span>
+
+                Volver al sobre
+
+            </a>
+
+            <!-- Reproductor musical -->
+            <button id="musicBtn" class="music-btn" type="button" aria-label="Reproducir música" aria-pressed="false">
+
+                <span aria-hidden="true">♫</span>
+
+            </button>
+
+        </nav>
+
+        <audio id="christmas-audio" src="../assets/audio/Luis Miguel - Santa Claus.mp3" preload="auto" autoplay loop>
+        </audio>
+
+        <p id="music-status" class="music-status" role="status">
+        </p>
+
+        <!-- Contenido principal -->
+        <main class="invitation-content text-center">
+
+            <!-- Esferas navideñas -->
+            <div class="top-garland reveal">
+
+                <svg viewBox="0 0 360 115" class="garland-art" aria-hidden="true">
+
+                    <path d="M-10,12 Q90,34 180,14 T370,18" fill="none" stroke="#5a3e2b" stroke-width="1.8" />
+
+                    <!-- Esfera roja -->
+                    <g class="ornament-sway-1">
+
+                        <line x1="65" y1="22" x2="65" y2="48" stroke="#8b6b3e" stroke-width="1.6" />
+
+                        <rect x="60" y="45" width="10" height="7" rx="1.5" fill="#d4af37" />
+
+                        <circle cx="65" cy="72" r="21" fill="#b8232d" />
+
+                        <path d="M45,68 Q65,78 85,68 L85,76 Q65,86 45,76 Z" fill="#f3dfb6" />
+
+                        <ellipse cx="57" cy="61" rx="5" ry="3" transform="rotate(-30 57 61)" fill="#ffffff"
+                            opacity=".35" />
+
+                    </g>
+
+                    <!-- Esfera dorada -->
+                    <g class="ornament-sway-2">
+
+                        <line x1="175" y1="15" x2="175" y2="56" stroke="#8b6b3e" stroke-width="1.6" />
+
+                        <rect x="170" y="53" width="10" height="7" rx="1.5" fill="#7a0c19" />
+
+                        <circle cx="175" cy="80" r="22" fill="#d4af37" />
+
+                        <path d="M154,76 Q175,86 196,76" fill="none" stroke="#fcf8f0" stroke-width="2"
+                            stroke-dasharray="3 3" />
+
+                        <ellipse cx="167" cy="69" rx="5" ry="3" fill="#ffffff" opacity=".45" />
+
+                    </g>
+
+                    <!-- Esfera verde -->
+                    <g class="ornament-sway-3">
+
+                        <line x1="285" y1="20" x2="285" y2="46" stroke="#8b6b3e" stroke-width="1.6" />
+
+                        <rect x="280" y="43" width="10" height="7" rx="1.5" fill="#d4af37" />
+
+                        <circle cx="285" cy="70" r="21" fill="#2d5a3c" />
+
+                        <path d="M265,66 Q285,76 305,66 L305,74 Q285,84 265,74 Z" fill="#d4af37" />
+
+                        <ellipse cx="277" cy="59" rx="5" ry="3" fill="#ffffff" opacity=".3" />
+
+                    </g>
+
+                    <!-- Estrellas -->
+                    <polygon points="120,24 122,29 127,29 123,32 125,37 120,34 115,37 117,32 113,29 118,29"
+                        fill="#d4af37" />
+
+                    <polygon points="232,20 234,25 239,25 235,28 237,33 232,30 227,33 229,28 225,25 230,25"
+                        fill="#b8232d" />
+
+                </svg>
+
+            </div>
+
+            <!-- Introducción -->
+            <header class="intro reveal">
+
+                <p class="eyebrow">
+                    Acompáñanos a celebrar
+                </p>
+
+                <h1 class="font-festive">
+                    ¡La posada Navideña 2026!
+                </h1>
+
+                <div class="festive-divider" aria-hidden="true">
+
+                    <span></span>
+                    ❄
+                    <span></span>
+
+                </div>
+
+                <p class="intro-copy">
+                    La Navidad es la mejor excusa para
+                    reunirnos, reír, cantar villancicos
+                    y compartir un ponche calientito juntos.
+                </p>
+
+            </header>
+
+            <!-- Árbol navideño -->
+            <div class="tree reveal">
+
+                <svg viewBox="0 0 220 230" class="tree-art" aria-hidden="true">
+
+                    <!-- Tronco -->
+                    <rect x="96" y="182" width="28" height="32" rx="4" fill="#6f4325" />
+
+                    <!-- Pino -->
+                    <polygon points="110,28 52,102 168,102" fill="#2d5a3c" />
+
+                    <polygon points="110,66 38,148 182,148" fill="#244d32" />
+
+                    <polygon points="110,108 26,188 194,188" fill="#1e402a" />
+
+                    <!-- Estrella -->
+                    <polygon points="110,6 116,22 133,22 119,32 124,48 110,38 96,48 101,32 87,22 104,22" fill="#f2d675"
+                        stroke="#d4af37" />
+
+                    <!-- Guirnaldas -->
+                    <path d="M68,94 Q110,114 152,94" fill="none" stroke="#d4af37" stroke-width="2.5"
+                        stroke-dasharray="4 3" />
+
+                    <path d="M52,140 Q110,164 168,140" fill="none" stroke="#f2d675" stroke-width="2.5"
+                        stroke-dasharray="4 3" />
+
+                    <path d="M38,180 Q110,202 182,180" fill="none" stroke="#d4af37" stroke-width="2.5"
+                        stroke-dasharray="4 3" />
+
+                    <!-- Luces -->
+                    <circle cx="96" cy="76" r="5" fill="#c92a2a" class="light-twinkle-1" />
+
+                    <circle cx="128" cy="84" r="5" fill="#f2d675" class="light-twinkle-2" />
+
+                    <circle cx="80" cy="126" r="5.5" fill="#f2d675" class="light-twinkle-3" />
+
+                    <circle cx="114" cy="120" r="6" fill="#b8232d" />
+
+                    <circle cx="144" cy="130" r="5" fill="#fcf8f0" class="light-twinkle-1" />
+
+                    <circle cx="66" cy="168" r="6" fill="#b8232d" class="light-twinkle-2" />
+
+                    <circle cx="102" cy="162" r="5" fill="#d4af37" />
+
+                    <circle cx="136" cy="172" r="6" fill="#f2d675" class="light-twinkle-3" />
+
+                    <circle cx="164" cy="166" r="5" fill="#c92a2a" />
+
+                    <!-- Regalos -->
+                    <rect x="44" y="198" width="28" height="22" rx="2" fill="#7a0c19" />
+
+                    <rect x="55" y="198" width="6" height="22" fill="#d4af37" />
+
+                    <rect x="148" y="202" width="26" height="18" rx="2" fill="#d4af37" />
+
+                    <rect x="158" y="202" width="5" height="18" fill="#7a0c19" />
+
+                </svg>
+
+            </div>
+
+            <!-- Cuenta regresiva -->
+            <section class="countdown reveal" aria-labelledby="countdown-title">
+
+                <h2 class="eyebrow" id="countdown-title">
+                    Falta muy poco
+                </h2>
+
+                <div class="row g-2 countdown-grid">
+
+                    <div class="col-3">
+
+                        <div class="countdown-cell">
+                            <span id="days">00</span>
+                            <small>Días</small>
+                        </div>
+
+                    </div>
+
+                    <div class="col-3">
+
+                        <div class="countdown-cell">
+                            <span id="hours">00</span>
+                            <small>Hrs</small>
+                        </div>
+
+                    </div>
+
+                    <div class="col-3">
+
+                        <div class="countdown-cell">
+                            <span id="minutes">00</span>
+                            <small>Min</small>
+                        </div>
+
+                    </div>
+
+                    <div class="col-3">
+
+                        <div class="countdown-cell">
+                            <span id="seconds">00</span>
+                            <small>Seg</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Información del evento -->
+            <section class="event-details text-start">
+
+                <!-- Fecha y hora -->
+                <article class="detail-card reveal d-flex align-items-start gap-3">
+
+                    <span class="detail-icon" aria-hidden="true">
+                        📅
+                    </span>
+
+                    <div>
+
+                        <h2>Fecha y hora</h2>
+
+                        <p id="event-date">
+                            Fecha por confirmar
+                        </p>
+
+                        <small id="event-time"></small>
+
+                    </div>
+
+                </article>
+
+                <!-- Dirección -->
+                <article class="detail-card address-card reveal d-flex align-items-start gap-3">
+
+                    <span class="detail-icon" aria-hidden="true">
+                        📍
+                    </span>
+
+                    <div>
+
+                        <h2>Dirección / lugar</h2>
+
+                        <p id="event-address">
+                            Dirección por confirmar
+                        </p>
+
+                        <small id="event-neighborhood"></small>
+
+                        <a id="location-link" class="location-link" href="#" hidden>
+
+                            Ver en mapa →
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- Piñata navideña -->
+            <div class="pinata reveal">
+
+                <svg viewBox="0 0 300 220" class="pinata-art" aria-hidden="true">
+
+                    <g class="pinata-swing">
+
+                        <!-- Cuerda -->
+                        <line x1="150" y1="0" x2="150" y2="56" stroke="#8b6b3e" stroke-width="2.5"
+                            stroke-dasharray="4 2" />
+
+                        <!-- Picos de la piñata -->
+                        <polygon points="150,24 134,74 166,74" fill="#c92a2a" />
+
+                        <polygon points="150,24 142,49 158,49" fill="#f2d675" />
+
+                        <polygon points="82,58 118,88 134,68" fill="#2d5a3c" />
+
+                        <polygon points="82,58 100,73 108,63" fill="#e67700" />
+
+                        <polygon points="218,58 166,68 182,88" fill="#1c7ed6" />
+
+                        <polygon points="218,58 192,63 200,73" fill="#f2d675" />
+
+                        <polygon points="74,132 122,120 118,96" fill="#d45b2b" />
+
+                        <polygon points="226,132 182,96 178,120" fill="#862e9c" />
+
+                        <polygon points="116,178 142,126 122,118" fill="#f2d675" />
+
+                        <polygon points="184,178 178,118 158,126" fill="#c92a2a" />
+
+                        <!-- Listones -->
+                        <path d="M82,58 Q68,54 62,64" fill="none" stroke="#2d5a3c" stroke-width="2.5" />
+
+                        <path d="M218,58 Q232,54 238,64" fill="none" stroke="#1c7ed6" stroke-width="2.5" />
+
+                        <path d="M74,132 Q62,144 68,162" fill="none" stroke="#d45b2b" stroke-width="2.5" />
+
+                        <path d="M226,132 Q238,144 232,162" fill="none" stroke="#862e9c" stroke-width="2.5" />
+
+                        <path d="M116,178 Q110,196 118,210" fill="none" stroke="#2d5a3c" stroke-width="2.5" />
+
+                        <path d="M184,178 Q190,196 182,210" fill="none" stroke="#d4af37" stroke-width="2.5" />
+
+                        <!-- Centro -->
+                        <circle cx="150" cy="98" r="34" fill="#d4af37" />
+
+                        <path d="M117,90 Q150,104 183,90" fill="none" stroke="#c92a2a" stroke-width="5" />
+
+                        <path d="M117,104 Q150,118 183,104" fill="none" stroke="#2d5a3c" stroke-width="5" />
+
+                        <path d="M122,78 Q150,90 178,78" fill="none" stroke="#fcf8f0" stroke-width="3.5"
+                            stroke-dasharray="4 3" />
+
+                    </g>
+
+                </svg>
+
+                <p>
+                    ¡No faltes! Te esperamos con mucho cariño.
+                </p>
+                <p>
+                    Nota: ¡No te olvides de traer tu chaleco antibalas!
+                </p>
+
+            </div>
+
+            <!-- Despedida -->
+            <footer class="holiday-footer reveal">
+
+                <div class="holiday-title">
+
+                    <span aria-hidden="true">✧</span>
+
+                    <p class="font-festive">
+                        ¡Felices Fiestas!
+                    </p>
+
+                    <span aria-hidden="true">✧</span>
+
+                </div>
+
+                <!-- Regalos -->
+                <svg viewBox="0 0 180 42" class="gifts-art" aria-hidden="true">
+
+                    <rect x="20" y="14" width="28" height="24" rx="2" fill="#7a0c19" />
+
+                    <rect x="31" y="14" width="6" height="24" fill="#d4af37" />
+
+                    <rect x="74" y="8" width="32" height="30" rx="2" fill="#2d5a3c" />
+
+                    <rect x="87" y="8" width="6" height="30" fill="#f2d675" />
+
+                    <rect x="132" y="16" width="26" height="22" rx="2" fill="#7a0c19" />
+
+                    <rect x="142" y="16" width="6" height="22" fill="#d4af37" />
+
+                </svg>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../js/invitacion.js"></script>
+
+</body>
+
+</html>

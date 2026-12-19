@@ -1,0 +1,12 @@
+:root {
+    --color-background: #faf8ef;
+    --color-primary: #781d2c;
+    --color-secondary: #203c2d;
+    --color-accent: #c6a15b;
+
+    --font-script: 'Great Vibes', cursive;
+    --font-heading: 'Cormorant Garamond', serif;
+
+    --app-max-width: 480px;
+    --transition-duration: 800ms;
+}

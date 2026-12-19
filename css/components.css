@@ -1,0 +1,71 @@
+.welcome-screen {
+    position: relative;
+
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    padding: 24px 12px;
+
+    /* Imagen de fondo */
+    background-image: url('../assets/images/fondo.png');
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+}
+
+.welcome-title {
+    font-family: var(--font-script);
+    font-size: clamp(3.2rem, 15.5vw, 5.5rem);
+    font-weight: 400;
+    color: var(--color-secondary);
+
+    line-height: 1.2;
+    margin-bottom: 20px;
+    letter-spacing: 0;
+}
+
+.welcome-instruction {
+    font-family: var(--font-script);
+    font-size: clamp(2.8rem, 11.5vw, 4rem);
+    font-weight: 400;
+    color: var(--color-secondary);
+
+    line-height: 1.2;
+    margin-top: 20px;
+    margin-bottom: 0;
+}
+
+.envelope-button {
+    display: block;
+
+    width: 100%;
+    max-width: 440px;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.envelope-image {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .15));
+}
+
+
+
+.invitation {
+    min-height: 100dvh;
+    padding: 40px 24px;
+
+    background-color: var(--color-background);
+}
