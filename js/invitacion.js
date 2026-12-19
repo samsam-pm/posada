@@ -562,4 +562,38 @@ if (!reducedMotion.matches) {
 
 }
 
+/* =========================================
+   INDICADOR DE DESPLAZAMIENTO
+========================================= */
+
+const scrollIndicator = document.getElementById("scrollIndicator");
+
+function updateScrollIndicator() {
+
+    if (!scrollIndicator) return;
+
+    const scrollPosition = window.scrollY;
+
+    if (scrollPosition > 30) {
+
+        scrollIndicator.classList.add("is-hidden");
+
+    } else {
+
+        scrollIndicator.classList.remove("is-hidden");
+
+    }
+
+}
+
+window.addEventListener("scroll", updateScrollIndicator, {
+    passive: true
+});
+
+window.addEventListener("pageshow", updateScrollIndicator);
+
+// Verificar posición inicial
+
+updateScrollIndicator();
+
 

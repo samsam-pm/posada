@@ -792,3 +792,171 @@ a:focus-visible {
     }
 
 }
+
+
+/* =========================================
+   INDICADOR DE DESPLAZAMIENTO
+========================================= */
+
+/* =========================================
+   INDICADOR DE DESPLAZAMIENTO
+========================================= */
+
+.scroll-indicator-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin-top: 18px;
+    margin-bottom: 20px;
+}
+
+/* Botón */
+
+.scroll-indicator {
+    position: relative;
+
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+    padding: 10px 16px;
+
+    background-color: rgba(142, 17, 32, 0.80);
+
+    border: 1.5px solid rgba(218, 187, 109, 0.90);
+    border-radius: 50px;
+
+    color: #ffe7ad;
+    text-decoration: none;
+    white-space: nowrap;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+
+    animation: christmasColor 3s ease-in-out infinite;
+
+    transition:
+        opacity 0.5s ease,
+        visibility 0.5s ease,
+        transform 0.5s ease;
+}
+
+/* Texto */
+
+.scroll-text {
+    writing-mode: horizontal-tb;
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+
+    color: #ffe7ad;
+}
+
+/* Flecha */
+
+.scroll-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #ffe7ad;
+
+    animation: scrollBounce 1.5s ease-in-out infinite;
+}
+
+/* Animación de colores navideños */
+
+@keyframes christmasColor {
+
+    0%,
+    100% {
+        background-color: rgba(142, 17, 32, 0.80);
+        box-shadow: 0 3px 12px rgba(142, 17, 32, 0.20);
+    }
+
+    50% {
+        background-color: rgba(37, 75, 56, 0.90);
+        box-shadow: 0 3px 12px rgba(37, 75, 56, 0.25);
+    }
+
+}
+
+/* Movimiento de la flecha */
+
+@keyframes scrollBounce {
+
+    0%,
+    100% {
+        transform: translateY(2px);
+    }
+
+    50% {
+        transform: translateY(-3px);
+    }
+
+}
+
+/* Desaparición suave */
+
+.scroll-indicator.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(-10px);
+}
+
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .scroll-indicator,
+    .scroll-arrow {
+        animation: none;
+        transition: none;
+    }
+
+}
+
+#event-time {
+    display: block;
+    font-size: 18px;
+    color: #000000;
+    margin-top: 6px;
+    line-height: 1.4;
+}
+
+#event-neighborhood {
+    display: block;
+    font-size: 18px;
+    color: #000000;
+    margin-top: 6px;
+    line-height: 1.4;
+}
+
+
+.hero-time {
+    text-align: center;
+    margin: 15px 0 20px;
+}
+
+.hero-time-label {
+    display: block;
+    font-size: 25px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #254b38;
+    margin-bottom: 5px;
+}
+
+.hero-time-hour {
+    display: block;
+    font-size: 35px;
+    font-weight: 600;
+    color: #254b38;
+    line-height: 1.2;
+}
